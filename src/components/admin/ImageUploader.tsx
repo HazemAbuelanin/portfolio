@@ -6,7 +6,7 @@ export interface PendingFile {
   dataBase64: string;   // raw base64 (no prefix) — for GitHub API
   mimeType: string;
   previewUrl: string;   // object URL for preview
-  publicPath: string;   // "lovable-uploads/name.ext" — stored in portfolioData.json
+  publicPath: string;   // "uploads/name.ext" — stored in portfolioData.json
 }
 
 interface Props {
@@ -49,7 +49,7 @@ async function uploadToLocal(file: File): Promise<string> {
     throw new Error(text || res.statusText);
   }
   const json = await res.json() as { path: string };
-  return json.path; // "lovable-uploads/filename.png"
+  return json.path; // "uploads/filename.png"
 }
 
 // Read file as dataUrl
@@ -308,7 +308,7 @@ export default function ImageUploader({
   // Actual upload runner
   const handleFinalProcessedFile = useCallback(async (file: File, previewUrl: string) => {
     const base64 = getBase64FromDataUrl(await readFileAsDataUrl(file));
-    const tempPath = `lovable-uploads/${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    const tempPath = `uploads/${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
     const newEntry: ImageEntry = {
       path: tempPath,

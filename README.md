@@ -1,3 +1,5 @@
-Welcome to my website! Where I share some of my projects and blog posts. 
-Thanks to Lovable and Github.
+# Hazem Abuelanin · Portfolio
+
+Projects, experience and awards.
+
 https://hazemabuelanin.github.io/portfolio/

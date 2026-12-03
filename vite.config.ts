@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 import fs from "fs";
 
 // ── Local Admin Save Plugin ───────────────────────────────────────────────────
@@ -39,7 +38,7 @@ function adminSavePlugin() {
         if (req.method !== "POST") { res.writeHead(405); res.end("Method Not Allowed"); return; }
         const filename = (req.headers["x-filename"] as string) || `upload-${Date.now()}.bin`;
         const safe = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const uploadDir = path.resolve(__dirname, "public/lovable-uploads");
+        const uploadDir = path.resolve(__dirname, "public/uploads");
         if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
         const outPath = path.join(uploadDir, safe);
         const chunks: Buffer[] = [];
@@ -47,7 +46,7 @@ function adminSavePlugin() {
         req.on("end", () => {
           try {
             fs.writeFileSync(outPath, Buffer.concat(chunks));
-            const publicPath = `lovable-uploads/${safe}`;
+            const publicPath = `uploads/${safe}`;
             res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify({ success: true, path: publicPath }));
             console.log(`[admin-upload] ✅ Saved ${publicPath}`);
@@ -69,7 +68,6 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    mode === "development" && componentTagger(),
     mode === "development" && adminSavePlugin(),
   ].filter(Boolean),
   resolve: {
