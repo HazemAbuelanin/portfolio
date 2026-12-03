@@ -1,41 +1,33 @@
-import { Badge } from "@/components/ui/badge";
-import data from "@/data/portfolioData.json";
+import { usePortfolio } from "@/context/PortfolioContext";
+import SectionHeading, { type SectionProps } from "./SectionHeading";
+import Reveal from "./Reveal";
 
-const Skills = () => {
-  const { skills } = data;
+export default function Skills({ section, index }: SectionProps) {
+  const { skills } = usePortfolio();
+
   return (
-    <section id="skills" className="py-20 bg-black">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-6 transition-colors duration-300">
-            Technical Skills
-          </h2>
-          <div className="w-24 h-1 bg-blue-500 mx-auto transition-all duration-300"></div>
-        </div>
+    <section id={section.id} className="border-t border-white/5 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading section={section} index={index} />
 
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {skills.map((category, index) => (
-              <div key={index} className="space-y-4 transition-all duration-300 hover:-translate-y-1">
-                <h3 className="text-xl font-semibold text-white mb-4 transition-colors duration-300">{category.title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <Badge 
-                      key={skillIndex} 
-                      variant="secondary" 
-                      className="text-sm bg-zinc-800 text-gray-200 hover:bg-zinc-700 border border-zinc-600 transition-all duration-300 hover:scale-105 hover:border-zinc-500"
-                    >
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map(category => (
+            <Reveal key={category.title} className="bg-zinc-950 p-6 md:p-7">
+              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">{category.title}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {category.skills.map(skill => (
+                  <li
+                    key={skill}
+                    className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-sm text-zinc-200"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

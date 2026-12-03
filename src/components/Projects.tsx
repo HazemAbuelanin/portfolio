@@ -1,131 +1,172 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Github } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import data from "@/data/portfolioData.json";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Github, PlayCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { projectCover, getYouTubeId, type Project } from "@/lib/portfolio";
+import { usePortfolio } from "@/context/PortfolioContext";
+import SectionHeading, { type SectionProps } from "./SectionHeading";
+import Reveal from "./Reveal";
 
-const Projects = () => {
-  const navigate = useNavigate();
-  const { projects } = data;
-  const featuredProjects = projects.filter(p => p.featured);
-  const otherProjects = projects.filter(p => !p.featured);
+function Cover({ project, className }: { project: Project; className?: string }) {
+  const cover = projectCover(project);
+  const hasVideo = !!getYouTubeId(project.youtubeUrl);
+  return (
+    <div className={cn("relative overflow-hidden bg-zinc-900", className)}>
+      {cover ? (
+        <img
+          src={cover}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div className="bg-grid grid h-full w-full place-items-center">
+          <span className="font-mono text-xs uppercase tracking-widest text-zinc-600">{project.category}</span>
+        </div>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
+      {hasVideo && (
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+          <PlayCircle className="h-3.5 w-3.5" /> Video
+        </span>
+      )}
+    </div>
+  );
+}
 
-  const handleProjectClick = (slug: string) => {
-    navigate(`/project/${slug}`);
-  };
+function Tags({ skills, max }: { skills: string[]; max: number }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {skills.slice(0, max).map(s => (
+        <li key={s} className="rounded-md bg-white/5 px-2 py-1 font-mono text-[11px] text-zinc-400">
+          {s}
+        </li>
+      ))}
+      {skills.length > max && (
+        <li className="rounded-md px-1 py-1 font-mono text-[11px] text-zinc-500">+{skills.length - max}</li>
+      )}
+    </ul>
+  );
+}
+
+function FeaturedCard({ project, reverse }: { project: Project; reverse: boolean }) {
+  return (
+    <Link
+      to={`/project/${project.slug}`}
+      className="group grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] transition-colors hover:border-white/20 md:grid-cols-2"
+    >
+      <Cover project={project} className={cn("aspect-video md:aspect-auto md:min-h-[340px]", reverse && "md:order-2")} />
+      <div className="flex flex-col p-6 md:p-10">
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+          <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary">{project.status}</span>
+          <span className="font-mono text-zinc-500">{project.date}</span>
+        </div>
+        <h3 className="text-2xl font-semibold tracking-tight text-white">{project.cardTitle}</h3>
+        <p className="mt-3 leading-7 text-zinc-400">{project.description}</p>
+        <div className="mt-6">
+          <Tags skills={project.skills} max={6} />
+        </div>
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-medium text-white">
+          Read case study
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Link
+      to={`/project/${project.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-colors hover:border-white/20"
+    >
+      <Cover project={project} className="aspect-video" />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-3 flex items-center justify-between gap-2 text-xs">
+          <span className="truncate font-medium text-primary">{project.status}</span>
+          <span className="shrink-0 font-mono text-zinc-500">{project.date}</span>
+        </div>
+        <h3 className="font-semibold leading-snug text-white">{project.cardTitle}</h3>
+        <p className="mt-2 line-clamp-3 text-sm leading-6 text-zinc-400">{project.description}</p>
+        <div className="mt-auto pt-5">
+          <Tags skills={project.skills} max={3} />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export default function Projects({ section, index }: SectionProps) {
+  const portfolio = usePortfolio();
+  const projects = portfolio.projects;
+  const featured = projects.filter(p => p.featured);
+  const others = projects.filter(p => !p.featured);
+
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(others.map(p => p.category || "Other")))],
+    [others]
+  );
+  const [filter, setFilter] = useState("All");
+  const shown = filter === "All" ? others : others.filter(p => (p.category || "Other") === filter);
 
   return (
-    <section id="projects" className="py-20 bg-zinc-900">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-6 transition-colors duration-300">
-            Featured Projects
-          </h2>
-          <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed transition-colors duration-300">
-            Award-winning autonomous systems and robotics projects across real-world competitions, 
-            simulation environments, and embedded hardware solutions
-          </p>
-          <div className="w-24 h-1 bg-blue-500 mx-auto mt-8 transition-all duration-300"></div>
+    <section id={section.id} className="border-t border-white/5 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading section={section} index={index} />
+
+        <div className="space-y-6">
+          {featured.map((p, i) => (
+            <Reveal key={p.slug}>
+              <FeaturedCard project={p} reverse={i % 2 === 1} />
+            </Reveal>
+          ))}
         </div>
 
-        {/* Featured Projects */}
-        <div className="mb-16">
-          <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {featuredProjects.map((project, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-zinc-700 bg-zinc-800/50 cursor-pointer hover:bg-zinc-800/70 hover:border-zinc-600"
-                    onClick={() => handleProjectClick(project.slug)}>
-                <CardHeader className="pb-4">
-                  <div className="flex items-center justify-between mb-4">
-                    <Badge variant="outline" className="text-xs font-medium bg-blue-600/20 text-blue-300 border-blue-500 transition-all duration-300 hover:bg-blue-600/30">
-                      {project.status}
-                    </Badge>
-                    <span className="text-xs text-gray-400 transition-colors duration-300">{project.date}</span>
-                  </div>
-                  <CardTitle className="text-xl text-white group-hover:text-blue-300 transition-colors duration-300 leading-tight">
-                    {project.cardTitle}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <CardDescription className="text-gray-300 leading-relaxed transition-colors duration-300">
-                    {project.description}
-                  </CardDescription>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {project.skills.slice(0, 4).map((skill, skillIndex) => (
-                      <Badge key={skillIndex} variant="secondary" className="text-xs bg-zinc-900 text-gray-200 border border-zinc-600 transition-all duration-300 hover:bg-zinc-700 hover:border-zinc-500">
-                        {skill}
-                      </Badge>
-                    ))}
-                    {project.skills.length > 4 && (
-                      <Badge variant="secondary" className="text-xs bg-zinc-900 text-gray-400 border border-zinc-600 transition-all duration-300">
-                        +{project.skills.length - 4}
-                      </Badge>
+        {others.length > 0 && (
+          <div className="mt-20">
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h3 className="text-xl font-semibold text-white">More projects</h3>
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+                {categories.map(c => (
+                  <button
+                    key={c}
+                    role="tab"
+                    aria-selected={filter === c}
+                    onClick={() => setFilter(c)}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs transition-colors",
+                      filter === c
+                        ? "border-white bg-white text-zinc-950"
+                        : "border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                     )}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Other Projects */}
-        {otherProjects.length > 0 && (
-          <div>
-            <h3 className="text-2xl font-bold text-white text-center mb-12 transition-colors duration-300">More Projects</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-              {otherProjects.map((project, index) => (
-                <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-zinc-700 bg-zinc-800/50 cursor-pointer hover:bg-zinc-800/70 hover:border-zinc-600"
-                      onClick={() => handleProjectClick(project.slug)}>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between mb-3">
-                      <Badge variant="outline" className="text-xs bg-zinc-900/50 text-gray-300 border-zinc-600 transition-all duration-300 hover:bg-zinc-800/50">
-                        {project.status}
-                      </Badge>
-                      <span className="text-xs text-gray-400 transition-colors duration-300">{project.date}</span>
-                    </div>
-                    <CardTitle className="text-lg text-white transition-colors duration-300 leading-tight">
-                      {project.cardTitle}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <CardDescription className="text-gray-300 text-sm leading-relaxed transition-colors duration-300">
-                      {project.description.substring(0, 120)}...
-                    </CardDescription>
-                    
-                    <div className="flex flex-wrap gap-1">
-                      {project.skills.slice(0, 3).map((skill, skillIndex) => (
-                        <Badge key={skillIndex} variant="secondary" className="text-xs bg-zinc-900 text-gray-200 border border-zinc-600 transition-all duration-300 hover:bg-zinc-700">
-                          {skill}
-                        </Badge>
-                      ))}
-                      {project.skills.length > 3 && (
-                        <Badge variant="secondary" className="text-xs bg-zinc-900 text-gray-400 border border-zinc-600 transition-all duration-300">
-                          +{project.skills.length - 3}
-                        </Badge>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {shown.map(p => (
+                <Reveal key={p.slug} className="h-full">
+                  <ProjectCard project={p} />
+                </Reveal>
               ))}
             </div>
           </div>
         )}
 
-        {/* Call to action */}
-        <div className="text-center mt-16">
-          <p className="text-gray-300 mb-6 transition-colors duration-300">Want to see more of my work?</p>
-          <Button 
-            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 transition-all duration-300 hover:scale-105"
-            onClick={() => window.open('https://github.com/HazemAbuelanin', '_blank')}
+        <div className="mt-16 text-center">
+          <a
+            href={portfolio.profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
           >
-            <Github className="mr-2 h-5 w-5" />
-            View All on GitHub
-          </Button>
+            <Github className="h-4 w-4" /> More on GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

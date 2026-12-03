@@ -407,7 +407,7 @@ export default function ImageUploader({
 
   return (
     <div className="space-y-3">
-      <label className="block text-sm font-medium text-zinc-300">{label}</label>
+      {label && <label className="block text-sm font-medium text-zinc-300">{label}</label>}
 
       {/* Drop Zone */}
       {canAddMore && (

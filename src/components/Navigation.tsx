@@ -1,115 +1,110 @@
-
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { usePortfolio } from "@/context/PortfolioContext";
 
-const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+export default function Navigation() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const navItems = [
-    { id: "hero", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    { id: "projects", label: "Projects" },
-  ];
+  const [active, setActive] = useState<string | null>(null);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const onHome = pathname === "/";
+  const portfolio = usePortfolio();
+  const NAV_ITEMS = portfolio.sections
+    .filter(s => s.visible && s.type !== "hero" && (s.navLabel || s.eyebrow))
+    .map(s => ({ id: s.id, label: s.navLabel || s.eyebrow || s.id }));
+  const navKey = NAV_ITEMS.map(i => i.id).join(",");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setScrolled(scrollPosition > 50);
-      
-      const sections = navItems.map(item => document.getElementById(item.id));
-      const currentSection = sections.find((section, index) => {
-        if (!section) return false;
-        const rect = section.getBoundingClientRect();
-        return rect.top <= 100 && rect.bottom >= 100;
-      });
-      
-      if (currentSection) {
-        const sectionId = currentSection.id;
-        setActiveSection(sectionId);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  // Highlight the section currently in view (home page only).
+  useEffect(() => {
+    if (!onHome) return;
+    const sections = NAV_ITEMS.map(i => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach(s => io.observe(s));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onHome, navKey]);
+
+  const goTo = (id: string) => {
+    setOpen(false);
+    if (onHome) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/", { state: { scrollTo: id } });
     }
-    setIsOpen(false);
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled 
-        ? "bg-zinc-950/95 backdrop-blur-sm shadow-lg border-b border-zinc-800" 
-        : "bg-transparent"
-    }`}>
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="font-bold text-xl text-white transition-colors duration-300 hover:text-blue-400">
-            Hazem Abuelanin
-          </div>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        scrolled || open ? "border-b border-white/5 bg-zinc-950/95" : "bg-transparent"
+      )}
+    >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Main">
+        <Link
+          to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="group flex items-center gap-3"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 font-mono text-xs font-medium text-white transition-colors group-hover:border-primary/50 group-hover:text-primary">
+            HA
+          </span>
+          <span className="hidden text-sm font-medium text-white sm:block">{portfolio.profile.name}</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-all duration-300 hover:text-blue-400 hover:scale-105 relative ${
-                  activeSection === item.id
-                    ? "text-blue-400"
-                    : "text-gray-300"
-                }`}
-              >
-                {item.label}
-                {activeSection === item.id && (
-                  <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-400 rounded-full transition-all duration-300"></div>
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* Mobile Navigation Toggle */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className="md:hidden text-white hover:bg-zinc-800 transition-all duration-300"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+        <div className="hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map(item => (
+            <button
+              key={item.id}
+              onClick={() => goTo(item.id)}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-sm transition-colors",
+                active === item.id && onHome ? "bg-white/10 text-white" : "text-zinc-400 hover:text-white"
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        {/* Mobile Navigation Menu */}
-        {isOpen && (
-          <div className="md:hidden py-4 bg-zinc-950/95 backdrop-blur-sm border-t border-zinc-800 rounded-b-lg transition-all duration-300">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`block w-full text-left px-4 py-3 text-sm font-medium transition-all duration-300 hover:text-blue-400 hover:bg-zinc-800/50 ${
-                  activeSection === item.id
-                    ? "text-blue-400 bg-zinc-800/50"
-                    : "text-gray-300"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    </nav>
-  );
-};
+        <button
+          className="rounded-lg p-2 text-zinc-300 hover:bg-white/5 hover:text-white md:hidden"
+          onClick={() => setOpen(o => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
-export default Navigation;
+      {open && (
+        <div className="border-t border-white/5 px-6 pb-6 pt-2 md:hidden">
+          {NAV_ITEMS.map(item => (
+            <button
+              key={item.id}
+              onClick={() => goTo(item.id)}
+              className="block w-full py-3 text-left text-base text-zinc-300 hover:text-white"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+}

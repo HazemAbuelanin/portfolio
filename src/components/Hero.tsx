@@ -1,93 +1,88 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Github, Linkedin, Mail, Download } from "lucide-react";
-import data from "@/data/portfolioData.json";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { asset } from "@/lib/portfolio";
+import { usePortfolio } from "@/context/PortfolioContext";
+import type { SectionProps } from "./SectionHeading";
 
-const Hero = () => {
-  const { profile } = data;
+export default function Hero({ section }: Partial<SectionProps>) {
+  const { profile, awards } = usePortfolio();
+
+  const stats = [
+    ...awards.slice(0, 3).map(a => ({ value: a.rank, label: `${a.event.split(" (")[0]} · ${a.year}`, sub: a.detail })),
+    { value: "20+", label: "Engineers led", sub: "founded the university's first AV team" },
+  ];
+
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center bg-zinc-950 relative overflow-hidden pt-16">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-20 w-64 h-64 bg-blue-500 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-20 w-64 h-64 bg-purple-500 rounded-full blur-3xl animate-float" style={{animationDelay: '1s'}}></div>
-      </div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
-          {/* Profile Image */}
-          <div className="flex justify-center mb-8">
-            <Card className="p-2 bg-zinc-900/50 border border-zinc-700 rounded-2xl transition-all duration-300 hover:bg-zinc-800/50 hover:border-zinc-600">
-              <img 
-                src={`${import.meta.env.BASE_URL}${profile.profileImage}`}
-                alt={profile.name}
-                className="w-48 h-48 object-cover object-top rounded-xl transition-transform duration-300 hover:scale-105"
-              />
-            </Card>
-          </div>
+    <section id={section?.id ?? "top"} className="relative overflow-hidden pt-28 md:pt-36">
+      {/* Background texture + glow */}
+      <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[960px] -translate-x-1/2 bg-[radial-gradient(closest-side,hsl(199_89%_60%/0.12),transparent)]" />
 
-          {/* Name and Title */}
-          <div className="space-y-4">
-            <h1 className="text-5xl lg:text-7xl font-bold text-white transition-all duration-300 hover:text-blue-300">
+      <div className="relative mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="animate-fade-in">
+
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               {profile.name}
             </h1>
-            
-            <h2 className="text-xl lg:text-2xl text-gray-400 font-light transition-colors duration-300">
-              {profile.role}
-            </h2>
-            
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed transition-colors duration-300">
-              {profile.bio}
-            </p>
+            <p className="mt-3 text-xl font-medium text-primary sm:text-2xl">{profile.role}</p>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-400">{profile.bio}</p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                View my work
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <div className="ml-1 flex items-center gap-1">
+                {[
+                  { href: profile.github, label: "GitHub", Icon: Github },
+                  { href: profile.linkedin, label: "LinkedIn", Icon: Linkedin },
+                  { href: `mailto:${profile.email}`, label: "Email", Icon: Mail },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("mailto") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="rounded-full p-2.5 text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Email Contact */}
-          <div className="py-4">
-            <a 
-              href={`mailto:${profile.email}`}
-              className="inline-flex items-center text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-105"
-            >
-              <Mail className="mr-2 h-5 w-5" />
-              {profile.email}
-            </a>
-          </div>
-          
-          {/* Action Buttons */}
-          <div className="flex flex-wrap gap-4 justify-center pt-4">
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-zinc-600 text-gray-300 hover:bg-zinc-800 hover:text-white hover:border-zinc-500 transition-all duration-300 hover:scale-105"
-              onClick={() => window.open(profile.github, '_blank')}
-            >
-              <Github className="mr-2 h-5 w-5" />
-              GitHub
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-zinc-600 text-gray-300 hover:bg-zinc-800 hover:text-white hover:border-zinc-500 transition-all duration-300 hover:scale-105"
-              onClick={() => window.open(profile.linkedin, '_blank')}
-            >
-              <Linkedin className="mr-2 h-5 w-5" />
-              LinkedIn
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-zinc-600 text-gray-300 hover:bg-zinc-800 hover:text-white hover:border-zinc-500 transition-all duration-300 hover:scale-105"
-              onClick={() => {
-                window.open(`${import.meta.env.BASE_URL}${profile.resumePath}`, '_blank');
-              }}
-            >
-              <Download className="mr-2 h-5 w-5" />
-              Resume
-            </Button>
+          <div className="relative mx-auto w-56 animate-fade-in sm:w-64 md:w-72">
+            <div className="absolute -inset-4 rounded-[2.25rem] bg-[radial-gradient(closest-side,hsl(199_89%_60%/0.18),transparent)]" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-900">
+              <img
+                src={asset(profile.profileImage)}
+                alt={`Portrait of ${profile.name}`}
+                className="aspect-[4/5] w-full object-cover object-top"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
+
+        {/* Highlights */}
+        <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
+          {stats.map(s => (
+            <div key={s.label} className="bg-zinc-950/90 p-5 md:p-6">
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <span className="text-3xl font-bold tracking-tight text-white">{s.value}</span>
+                <span className="mt-2 block text-sm font-medium text-zinc-200">{s.label}</span>
+                <span className="mt-0.5 block text-xs text-zinc-500">{s.sub}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

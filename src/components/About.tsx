@@ -1,71 +1,52 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Target, Heart } from "lucide-react";
-import data from "@/data/portfolioData.json";
+import { GraduationCap } from "lucide-react";
+import { usePortfolio } from "@/context/PortfolioContext";
+import SectionHeading, { type SectionProps } from "./SectionHeading";
+import Reveal from "./Reveal";
 
-const About = () => {
-  const { profile } = data;
+export default function About({ section, index }: SectionProps) {
+  const { profile, education } = usePortfolio();
+
   return (
-    <section id="about" className="py-20 bg-zinc-900">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-6 transition-colors duration-300">
-            About Me
-          </h2>
-          <div className="w-24 h-1 bg-blue-500 mx-auto transition-all duration-300"></div>
-        </div>
+    <section id={section.id} className="py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading section={section} index={index} />
 
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Main Content */}
-            <Card className="md:col-span-2 p-8 bg-zinc-800/50 border border-zinc-700 transition-all duration-300 hover:bg-zinc-800/70 hover:border-zinc-600">
-              <CardContent className="pt-0">
-                <div className="space-y-6">
-                  {profile.aboutParagraphs.map((paragraph, index) => (
-                    <p
-                      key={index}
-                      className="text-lg text-gray-300 leading-relaxed transition-colors duration-300"
-                      dangerouslySetInnerHTML={{ __html: paragraph }}
-                    />
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+        <Reveal className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+          <div className="space-y-4">
+            {profile.aboutParagraphs.map((paragraph, i) => (
+              <p
+                key={i}
+                className="text-lg leading-8 text-zinc-400 [&_strong]:font-medium [&_strong]:text-white"
+                dangerouslySetInnerHTML={{ __html: paragraph }}
+              />
+            ))}
 
-            {/* Side Cards */}
-            <div className="space-y-6">
-              <Card className="p-6 bg-zinc-800/50 border border-zinc-700 transition-all duration-300 hover:bg-zinc-800/70 hover:border-zinc-600 hover:-translate-y-1">
-                <CardContent className="pt-0">
-                  <div className="flex items-center mb-4">
-                    <Target className="h-5 w-5 text-blue-400 mr-2 transition-colors duration-300" />
-                    <h4 className="font-bold text-white">Goals</h4>
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed transition-colors duration-300">
-                    {profile.goals}
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="p-6 bg-zinc-800/50 border border-zinc-700 transition-all duration-300 hover:bg-zinc-800/70 hover:border-zinc-600 hover:-translate-y-1">
-                <CardContent className="pt-0">
-                  <div className="flex items-center mb-4">
-                    <Heart className="h-5 w-5 text-purple-400 mr-2 transition-colors duration-300" />
-                    <h4 className="font-bold text-white">Interests</h4>
-                  </div>
-                  <ul className="text-gray-300 text-sm space-y-1">
-                    {profile.interests.map((interest, index) => (
-                      <li key={index} className="transition-colors duration-300 hover:text-gray-200">
-                        • {interest}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+            <div className="flex items-start gap-3 pt-4 text-sm">
+              <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <p className="text-zinc-400">
+                <span className="font-medium text-zinc-200">{education.degree}</span>, {education.school}
+                <span className="mt-1 block font-mono text-xs text-zinc-500">
+                  {education.period} · GPA {education.gpa}
+                </span>
+              </p>
             </div>
           </div>
-        </div>
+
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">Focus areas</p>
+            <ul className="flex flex-wrap gap-2">
+              {profile.interests.map(item => (
+                <li
+                  key={item}
+                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-zinc-300"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
-};
-
-export default About;
+}

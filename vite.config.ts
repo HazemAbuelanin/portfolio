@@ -64,7 +64,7 @@ function adminSavePlugin() {
 export default defineConfig(({ mode }) => ({
   base: "/portfolio/",
   server: {
-    host: "::",
+    host: "localhost", // admin save endpoints write to disk: keep them off the LAN
     port: 8080,
   },
   plugins: [

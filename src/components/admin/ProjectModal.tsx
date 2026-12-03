@@ -9,6 +9,7 @@ export interface ProjectEntry {
   description: string;
   skills: string[];
   status: string;
+  category: string;
   date: string;
   featured: boolean;
   githubUrl: string;
@@ -31,6 +32,7 @@ const emptyProject: ProjectEntry = {
   description: "",
   skills: [],
   status: "",
+  category: "Robotics",
   date: new Date().getFullYear().toString(),
   featured: false,
   githubUrl: "#",
@@ -131,7 +133,23 @@ export default function ProjectModal({ project, onSave, onClose }: Props) {
           </div>
 
           {/* Status & Date row */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-zinc-300 mb-1">Category</label>
+              <input
+                list="project-categories"
+                className="w-full bg-zinc-800 border border-zinc-600 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+                placeholder="e.g. Robotics"
+                value={form.category}
+                onChange={e => set("category", e.target.value)}
+              />
+              <datalist id="project-categories">
+                <option value="Robotics" />
+                <option value="Autonomous Driving" />
+                <option value="Embedded" />
+                <option value="AI / ML" />
+              </datalist>
+            </div>
             <div>
               <label className="block text-sm font-medium text-zinc-300 mb-1">Status / Award</label>
               <input

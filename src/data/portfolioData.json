@@ -1,101 +1,250 @@
 {
   "profile": {
     "name": "Hazem Abuelanin",
-    "role": "Autonomous Systems Engineer",
-    "bio": "I love building production level intelligent systems.",
+    "role": "AI Systems Engineer",
+    "bio": "I design and ship AI-powered systems, from perception and machine learning to robotics and embedded software, and take them from prototype to real-world deployment.",
     "email": "hazem.abuelanin@gmail.com",
     "github": "https://github.com/HazemAbuelanin",
     "linkedin": "https://www.linkedin.com/in/hazem-abuelanin-751b4421b/",
-    "profileImage": "lovable-uploads/Screenshot_from_2026-05-13_23-01-48.png",
-    "resumePath": "hazem-abuelanin-resume.pdf",
+    "profileImage": "lovable-uploads/Untitled.jpeg",
     "aboutParagraphs": [
-      "I am a Software Engineer specializing in Artificial Intelligence, Robotics, and Autonomous Systems. My work focuses on designing AI-driven software that enables machines to perceive, understand, and interact with the physical world through computer vision, machine learning, localization, perception, and embedded computing. I enjoy turning research concepts into complete engineering systems that operate reliably in both simulation and real-world environments.",
-      "My experience spans software & systems engineering, robotics, machine learning, autonomous controlling, intelligent perception, state estimation, sensor processing, and edge AI deployment. I founded the first autonomous racing team at Benha University and have contributed to award-winning autonomous systems in international competitions while developing software for real robotic platforms. I enjoy solving multidisciplinary engineering problems where artificial intelligence, software, and hardware come together to build capable autonomous machines."
+      "I'm an <strong>AI Systems Engineer</strong> who builds intelligent systems end to end: machine learning and computer vision, robotics and autonomy, and the embedded software that runs them on real hardware.",
+      "I've founded and led engineering teams, placed in international competitions against the world's top universities, and shipped work in industry, research and startups. I enjoy problems where AI, software and hardware meet."
     ],
-    "goals": "Build reliable AI-powered autonomous systems that combine perception, machine learning, robotics software, and embedded computing to solve real-world challenges. Continue advancing toward developing intelligent robotic platforms capable of operating safely and autonomously in complex environments.",
+    "goals": "Build reliable AI-powered autonomous systems that combine perception, planning, controls and embedded computing, and keep moving toward robots that operate safely in complex real-world environments.",
     "interests": [
-      "Autonomous Vehicles & Robotics",
-      "AI for Real-World Systems",
-      "Embedded & Energy-Efficient Systems",
+      "AI Systems Engineering",
+      "Machine Learning & Deep Learning",
+      "Computer Vision",
+      "Physical AI",
+      "Robotics & Mobile Manipulation",
+      "Autonomous Vehicles",
+      "State Estimation & SLAM",
+      "Sensor Fusion",
+      "Motion Planning & Control",
+      "Embedded & Edge AI",
+      "Energy-Efficient Systems",
       "Digital Twins & Simulation",
       "Full-Stack System Architecture"
     ]
   },
+  "education": {
+    "degree": "B.Sc. in Computer Engineering",
+    "school": "Benha University, Shoubra Faculty of Engineering",
+    "period": "2021 – 2026",
+    "gpa": "3.41 / 4.0"
+  },
+  "experience": [
+    {
+      "role": "Robotics AI Engineer Intern",
+      "company": "Si-Ware Systems",
+      "period": "08/2026 – Present",
+      "points": [
+        "Initiated and developed the <strong>CES 2027 Automotive Demo</strong> (Las Vegas): a 3D driving simulator in Three.js/WebGL that puts a Logitech G29 wheel and pedals in the real-time control loop, with vehicle telemetry, ADAS alerts, autonomous driving and traffic-aware parking.",
+        "Owned software development and deployment of the <strong>CES 2027 Industrial Robotics Demo</strong>: autonomous manipulation with a 6-DOF arm using computer vision, MoveIt 2, OMPL/RRTConnect, inverse kinematics and trajectory execution on a Jetson Nano, running <strong>6+ hours a day without failures</strong>."
+      ],
+      "tags": [
+        "MoveIt 2",
+        "OMPL",
+        "Computer Vision",
+        "Jetson",
+        "Three.js",
+        "WebGL"
+      ]
+    },
+    {
+      "role": "Research Assistant",
+      "company": "Autotronics Research Lab (ARL), Ain Shams University",
+      "period": "08/2025 – Present",
+      "points": [
+        "Contributing to <strong>autonomous vehicle parameter estimation</strong> research on the F1TENTH platform, using IPG CarMaker simulation, system identification and literature-driven evaluation of estimation methods.",
+        "Developed a low-level <strong>ESP32 motor control loop</strong> with micro-ROS integration for real-time data collection and model validation."
+      ],
+      "tags": [
+        "System Identification",
+        "IPG CarMaker",
+        "F1TENTH",
+        "ESP32",
+        "micro-ROS"
+      ]
+    },
+    {
+      "role": "State Estimation Engineer – FSUK",
+      "company": "ASU Racing Team, Ain Shams University",
+      "period": "2025 – 2026",
+      "points": [
+        "Implemented a <strong>Visual-Inertial SLAM</strong> module and cone mapping in ROS 2 using a ZED 2i camera on an NVIDIA Jetson AGX Xavier, improving perception and localization stability.",
+        "Part of the team that won <strong>1st place overall in the FS-AI statics</strong> at Formula Student UK 2026."
+      ],
+      "tags": [
+        "ROS 2",
+        "VI-SLAM",
+        "ZED 2i",
+        "Jetson AGX Xavier"
+      ]
+    },
+    {
+      "role": "Robotics Software Engineer",
+      "company": "OmniLink",
+      "period": "2025 – 2026",
+      "points": [
+        "Integrated an AI platform onto real robot hardware and simulators, building <strong>automated testing pipelines that cut manual validation by 40%</strong>.",
+        "Benchmarked distributed system performance for early-stage ML features."
+      ],
+      "tags": [
+        "Robot Integration",
+        "Test Automation",
+        "Simulation"
+      ]
+    },
+    {
+      "role": "Founder & Team Lead",
+      "company": "Shoubra Autonomous Racing Team",
+      "period": "2024 – 2025",
+      "points": [
+        "Founded and led a <strong>20+ member engineering team</strong>, the university's first autonomous racing team, owning architecture, LiDAR, computer vision, motion/path planning and end-to-end integration.",
+        "Delivered an AI-driven race stack that placed <strong>2nd worldwide</strong> at Shell Eco-marathon 2025."
+      ],
+      "tags": [
+        "Leadership",
+        "System Architecture",
+        "LiDAR",
+        "Planning"
+      ]
+    },
+    {
+      "role": "Embedded Systems Engineer",
+      "company": "Shoubra Racing Team",
+      "period": "2023 – 2024",
+      "points": [
+        "Designed and validated a custom <strong>rear-distance alarm ECU</strong> using AVR microcontrollers for the 2024 Electric Vehicle Rally."
+      ],
+      "tags": [
+        "Embedded C",
+        "AVR",
+        "PCB Design"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "year": "2026",
+      "rank": "1st",
+      "title": "FS-AI Class Overall Static Winner",
+      "event": "Formula Student UK AI (DDT & ADS Statics)",
+      "detail": "out of 28 teams"
+    },
+    {
+      "year": "2025",
+      "rank": "2nd",
+      "title": "Worldwide, Autonomous Urban Challenge",
+      "event": "Shell Eco-marathon",
+      "detail": "out of 24 international teams"
+    },
+    {
+      "year": "2024",
+      "rank": "4th",
+      "title": "Worldwide, Autonomous Racing",
+      "event": "F1TENTH IROS · Abu Dhabi",
+      "detail": "out of 58 international teams"
+    },
+    {
+      "year": "2024",
+      "rank": "3rd",
+      "title": "Autonomous Driving Track",
+      "event": "Electric Vehicle Rally (EVER) Egypt",
+      "detail": "out of 15 Egyptian universities"
+    }
+  ],
   "skills": [
     {
-      "title": "Programming Languages",
+      "title": "Programming",
       "skills": [
-        "Python",
-        "C/C++",
-        "Java",
-        "Dart/Flutter",
-        "MATLAB",
-        "Lua"
+        "C",
+        "C++",
+        "Python"
       ]
     },
     {
-      "title": "Robotics & Control",
+      "title": "Robotics",
       "skills": [
-        "Linux",
-        "ROS1",
-        "ROS2",
-        "SLAM",
+        "ROS",
+        "ROS 2",
+        "Perception",
+        "3D Sensing",
+        "LiDAR Processing",
+        "Point Clouds",
         "Sensor Fusion",
+        "State Estimation",
+        "Control Systems",
+        "Sensor Calibration",
         "Motion Planning",
-        "Control Systems"
+        "Grasping"
       ]
     },
     {
-      "title": "AI & Machine Learning",
+      "title": "AI Engineering",
       "skills": [
-        "Computer Vision",
-        "Deep Learning",
         "Machine Learning",
-        "NLP"
+        "Deep Learning",
+        "Computer Vision",
+        "Statistical Modelling"
       ]
     },
     {
-      "title": "Embedded Systems",
+      "title": "Embedded Software",
       "skills": [
-        "Embedded Systems Programming",
-        "Firmware Development",
-        "Microcontroller Programming"
+        "Embedded C",
+        "Microcontroller Interfacing",
+        "Communication Protocols",
+        "Microcontroller Architecture"
       ]
     },
     {
-      "title": "Hardware Design",
+      "title": "Tools & Frameworks",
       "skills": [
-        "PCB Design & Layout",
-        "Circuit Analysis & Simulation",
-        "Altium Designer",
-        "Proteus"
-      ]
-    },
-    {
-      "title": "Tools & Platforms",
-      "skills": [
-        "Git",
         "Docker",
-        "Gazebo",
+        "Git",
+        "Linux",
+        "TensorFlow",
+        "PyTorch",
+        "Hugging Face"
+      ]
+    },
+    {
+      "title": "Simulation",
+      "skills": [
         "CARLA",
         "CoppeliaSim",
-        "Agile Development"
+        "Gazebo",
+        "IPG CarMaker",
+        "MuJoCo"
       ]
     }
   ],
   "projects": [
     {
       "slug": "anubix-autonomous-agricultural-robot",
-      "cardTitle": "ANUBIX — Autonomous Agricultural Robot",
+      "cardTitle": "ANUBIX: Agri Inspection Mobile Manipulator",
       "title": "ANUBIX: Autonomous Mobile Manipulator for Early Crop Disease Detection",
-      "description": "ANUBIX is an AI-powered autonomous robot built for greenhouse crop monitoring and early disease detection. It combines robotics, perception, navigation, robotic arm manipulation, grasping and non-destructive sensing in a Physical AI workflow, with the spectrometer component sponsored through Si-Ware Systems.",
+      "description": "Autonomous agricultural inspection robot that combines a mobile base and a robotic arm to detect crop disease early in greenhouses, using non-destructive NIR spectroscopy sponsored by Si-Ware Systems.",
       "skills": [
-        "ROS 2  Autonomous Navigation  SLAM  Computer Vision  Sensor Fusion  Mobile Robotics  Robotic Manipulation  Physical AI  Embedded Systems  Python  C++  MoveIt 2  Nav2  Ubuntu  Jetson Orin Nano  ESP32  NIRS Spectroscopy  OmniLink Integration"
+        "ROS 2",
+        "Nav2",
+        "MoveIt 2",
+        "SLAM",
+        "RP LiDAR A1",
+        "Intel RealSense D435",
+        "MyCobot Pro 450",
+        "Jetson Orin Nano",
+        "Raspberry Pi",
+        "ESP32",
+        "NIR Spectroscopy"
       ],
-      "status": "Graduation Project | Sponsored by Si-Ware Systems",
+      "status": "Graduation Project · Si-Ware Sponsored",
       "date": "2026",
       "featured": true,
-      "githubUrl": "#Repo_Under_Maintanance",
+      "githubUrl": "#",
       "youtubeUrl": "https://www.youtube.com/shorts/sdcE9-XgMVc",
       "competitionUrl": null,
       "images": [
@@ -103,77 +252,12 @@
         "lovable-uploads/Screenshot_from_2026-07-09_05-23-31.png",
         "lovable-uploads/Screenshot_from_2026-07-09_05-22-58.png"
       ],
-      "articleHtml": "<h3>Project Overview</h3>\n<p>ANUBIX is an autonomous agricultural mobile manipulator designed to perform early crop disease detection in greenhouse environments. The system combines robotics, perception, navigation, and manipulation to move through structured farm spaces, localize itself, detect target plant regions, and position its end-effector with precision.</p>\n\n<h3>AI and Robotics Focus</h3>\n<p>The project integrates autonomous navigation, SLAM, computer vision, and robotic arm control into a unified Physical AI system. It was designed to operate in real-world greenhouse conditions, where dynamic obstacles, dense foliage, and limited visibility require robust perception and control.</p>\n\n<h3>Sensor and Physical AI</h3>\n<p>A key part of the system is the non-destructive spectrometer sensor, which was used to capture plant reflectance data for early disease indication. This sensing layer reflects the move toward Physical AI, where intelligence is grounded in direct interaction with the physical world rather than software-only decision making.</p>\n\n<h3>Industry Sponsorship</h3>\n<p>The spectrometer component was developed as part of a company-sponsored graduation project with Si-Ware Systems, adding real industry relevance to the work and connecting the robotics platform with practical sensor technology for agricultural applications.</p>\n\n<h3>Technical Highlights</h3>\n<ul>\n  <li>Autonomous navigation in greenhouse-like environments.</li>\n  <li>SLAM-based localization and map building.</li>\n  <li>Computer vision for plant and target-region perception.</li>\n  <li>Robotic arm motion planning and precise sensor placement.</li>\n  <li>Embedded integration between the robot base, arm, and sensing module.</li>\n</ul>"
-    },
-    {
-      "slug": "autonomous-vehicle-ever",
-      "cardTitle": "Autonomous Vehicle Control for Infinity-Track Navigation",
-      "title": "Autonomous Vehicle Control for Infinity-Track Navigation — EVER 2024",
-      "description": "Led the design and implementation of the autonomous control system for a real-life electric car in EVER 2024. Developed YOLOv8-based vision model and Pure Pursuit controller for complex infinity-shaped cone track navigation over three laps.",
-      "skills": [
-        "Pure Pursuit Controller",
-        "YOLOv8",
-        "Intel RealSense",
-        "3D LiDAR",
-        "Python",
-        "ROS"
-      ],
-      "status": "2nd Place Egypt",
-      "date": "2024",
-      "featured": true,
-      "githubUrl": "#",
-      "youtubeUrl": "https://youtu.be/17trZ1idB8U",
-      "competitionUrl": null,
-      "images": [],
-      "articleHtml": "<h3>Project Overview</h3><p>In the EVER 2024 Electric Vehicle Rally, I led the design and implementation of the autonomous control system for the real-life electric car made by Ain Shams University to complete a complex infinity-shaped cone track over three laps without collisions.</p><h3>Technical Implementation</h3><p>My role began with problem-solving: analyzing task constraints and evaluating multiple control strategies (PID, MPC, Pure Pursuit). After several experiments, I selected and tuned the Pure Pursuit algorithm for reliable real-time tracking on the real vehicle.</p><h3>Vision System Development</h3><p>I developed a YOLOv8-based vision model to classify and detect cone positions by color, integrating it with an Intel RealSense depth camera to localize cones for dynamic path planning. While this advanced vision-based path planning was functional, limited time led us to fallback on a predefined path guided by the tuned controller.</p><h3>Results and Impact</h3><p>The project was a finalist effort, earning 2nd place nationwide. I'm grateful to mentors Eng. Ebrahim Abdelghafar and Eng. Ziad Osama for their technical guidance throughout this challenging real-world autonomous vehicle project.</p>"
-    },
-    {
-      "slug": "emirates-robotics",
-      "cardTitle": "Autonomous Terrain Navigation & Object Disposal",
-      "title": "Autonomous Terrain Navigation & Object Disposal with Digital Twin — Emirates Robotics Competition 2025",
-      "description": "Co-developed full-stack autonomous solution for Emirates Robotics Competition 2025. Built digital twin in Gazebo, implemented 3D object detection with Intel RealSense, and deployed on TurtleBot3 with custom robotic arm.",
-      "skills": [
-        "ROS 2",
-        "Gazebo",
-        "Intel RealSense",
-        "TurtleBot3",
-        "Point Cloud",
-        "Arduino"
-      ],
-      "status": "Competition Project",
-      "date": "2025",
-      "featured": true,
-      "githubUrl": "#",
-      "youtubeUrl": "https://youtu.be/nJol7PVzhdA",
-      "competitionUrl": null,
-      "images": [],
-      "articleHtml": "<h3>Project Overview</h3><p>Collaborating remotely with Mohamed Ebrahim from Heriot-Watt University (UAE), I joined Team RADIANT to co-develop a full-stack autonomous solution for the Emirates Robotics Competition 2024. The mission: enable a mobile robot to navigate an unstructured, debris-filled terrain, classify and collect waste objects, and dispose of them into category-specific trash bins.</p><h3>Simulation & Digital Twin</h3><p>Led the development of the robot's digital twin in Gazebo to simulate real-world dynamics for system verification prior to deployment. Modeled the full robot system (TurtleBot3 + arm) for testing autonomy in a physics-based environment.</p><h3>Perception Stack</h3><p>Integrated an Intel RealSense depth camera; converted depth images into 3D point clouds for object localization and rough shape estimation. Explored 3D object detection approaches to classify debris items using combined geometric features and CNN outputs.</p><h3>Hardware Integration & Deployment</h3><p>Assisted in deploying the software stack to physical hardware using Raspberry Pi 4 as the ROS 2 compute platform. Worked alongside teammate Mahmoud El Rouby, who designed a custom servo-controlled robotic arm and gripper, which I helped control using Arduino PWM commands via ROS serial nodes.</p>"
-    },
-    {
-      "slug": "autonomous-driving-ros",
-      "cardTitle": "End-to-End Autonomous Driving Stack in ROS & CoppeliaSim",
-      "title": "End-to-End Autonomous Driving Stack in ROS & CoppeliaSim — EVER 2024 Milestones",
-      "description": "Developed a modular autonomous driving software stack for EVER 2024 Milestone Challenge. Built complete perception, planning, and control pipeline with YOLOv7 object detection, EKF localization, and finite state machines.",
-      "skills": [
-        "ROS Noetic",
-        "CoppeliaSim",
-        "YOLOv7",
-        "Extended Kalman Filter",
-        "Lane Detection",
-        "State Machines"
-      ],
-      "status": "3rd Place Egypt",
-      "date": "2024",
-      "featured": true,
-      "githubUrl": "#",
-      "youtubeUrl": "https://youtu.be/NxfWj6YoS5Y",
-      "competitionUrl": null,
-      "images": [],
-      "articleHtml": "<h3>Project Overview</h3><p>As part of the EVER 2024 Milestone Challenge, I led the development of a modular and robust autonomous driving software stack within the ROS Noetic + CoppeliaSim simulation environment. The challenge involved completing three progressive milestones that cumulatively assessed system-level autonomy.</p><h3>Milestone 1 — Open Loop Control</h3><p>Implemented an open-loop velocity and steering command publisher for fixed paths across multiple track configurations. Developed low-latency ROS nodes to interface with CoppeliaSim actuators via remote API.</p><h3>Milestone 2 — Closed Loop Control with Perception</h3><p>Designed and tuned a closed-loop feedback controller using PID and steering control logic. Developed a YOLOv7-based object detection pipeline (trained on synthetic CoppeliaSim data) to identify pedestrians, vehicles, and cones in real time. Fused odometry data using an Extended Kalman Filter (EKF) to improve localization accuracy.</p><h3>Milestone 3 — Full Autonomy in Multi-Scenario Tracks</h3><p>Architected the high-level autonomy stack to handle lane keeping, lane change maneuvers, obstacle avoidance, circular path navigation, and full traversal of a custom-designed urban city simulation with dynamic agents. Built a monocular depth estimation module using geometric scaling from bounding box and camera intrinsics.</p>"
+      "articleHtml": "<h3>Project Overview</h3>\n<p>ANUBIX is an autonomous agricultural mobile manipulator designed to perform early crop disease detection in greenhouse environments. The system combines robotics, perception, navigation, and manipulation to move through structured farm spaces, localize itself, detect target plant regions, and position its end-effector with precision.</p>\n\n<h3>AI and Robotics Focus</h3>\n<p>The project integrates autonomous navigation, SLAM, computer vision, and robotic arm control into a unified Physical AI system. It was designed to operate in real-world greenhouse conditions, where dynamic obstacles, dense foliage, and limited visibility require robust perception and control.</p>\n\n<h3>Sensor and Physical AI</h3>\n<p>A key part of the system is the non-destructive spectrometer sensor, which was used to capture plant reflectance data for early disease indication. This sensing layer reflects the move toward Physical AI, where intelligence is grounded in direct interaction with the physical world rather than software-only decision making.</p>\n\n<h3>Industry Sponsorship</h3>\n<p>The spectrometer component was developed as part of a company-sponsored graduation project with Si-Ware Systems, adding real industry relevance to the work and connecting the robotics platform with practical sensor technology for agricultural applications.</p>\n\n<h3>Technical Highlights</h3>\n<ul>\n  <li>Autonomous navigation in greenhouse-like environments.</li>\n  <li>SLAM-based localization and map building.</li>\n  <li>Computer vision for plant and target-region perception.</li>\n  <li>Robotic arm motion planning and precise sensor placement.</li>\n  <li>Embedded integration between the robot base, arm, and sensing module.</li>\n</ul>",
+      "category": "Robotics"
     },
     {
       "slug": "shell-eco-marathon",
-      "cardTitle": "Full-Stack Autonomous Driving System - Shell Eco-marathon",
+      "cardTitle": "Shell Eco-marathon: Energy-Aware Autonomous Driving",
       "title": "Full-Stack Autonomous Driving System for Energy-Efficient Urban Navigation — Shell Eco-marathon APC 2025",
       "description": "Architected energy-efficient autonomous driving stack for Shell Eco-marathon APC 2025. Implemented YOLOv11nano perception, Behavior Trees planning, and energy-aware MPC control achieving 2nd place worldwide.",
       "skills": [
@@ -193,46 +277,146 @@
       "images": [
         "lovable-uploads/d5205fb1-9c0c-4b16-bb6f-2c6e0bccab85.png"
       ],
-      "articleHtml": "<h3>Project Overview</h3><p>As founder and lead engineer, I architected and developed a modular, performance-optimized, and energy-aware autonomous driving stack for the Shell Eco-marathon APC 2025, deployed on the CARLA simulator. The system was evaluated in complex urban driving scenarios with strict constraints on energy efficiency, real-time decision-making, and safety. Our team secured 2nd place globally out of 24 international teams.</p><h3>Perception Stack</h3><p>Developed a hybrid multi-sensor perception system for robust scene understanding using YOLOv11nano optimized for edge inference, custom 3D object detection pipeline leveraging LiDAR-based clustering, and camera–LiDAR fusion using spatial–temporal association and projection matrices.</p><h3>Planning Stack</h3><p>Designed a two-tiered planning architecture with high-level behavior planner using Behavior Trees (BT) to handle decision branches like overtaking logic, intersection priority, and yielding behavior. Implemented and customized Frenet Optimal Trajectory Planning (FOTP) with modified cost functions to minimize energy.</p><h3>Control Stack</h3><p>Developed and benchmarked multiple control strategies including energy-aware MPC with a cost model that penalized acceleration effort and path deviation under dynamic constraints, and adaptive PID and Pure Pursuit as lightweight alternatives under tight compute budgets.</p><h3>Competition Results</h3><p>Achieved 2nd place worldwide in the Shell Eco-marathon Autonomous Programming Competition 2025, competing against 24 international teams. Our team \"Shoubra Racing Team\" demonstrated exceptional performance in energy efficiency and autonomous navigation capabilities.</p>"
+      "articleHtml": "<h3>Project Overview</h3><p>As founder and lead engineer, I architected and developed a modular, performance-optimized, and energy-aware autonomous driving stack for the Shell Eco-marathon APC 2025, deployed on the CARLA simulator. The system was evaluated in complex urban driving scenarios with strict constraints on energy efficiency, real-time decision-making, and safety. Our team secured 2nd place globally out of 24 international teams.</p><h3>Perception Stack</h3><p>Developed a hybrid multi-sensor perception system for robust scene understanding using YOLOv11nano optimized for edge inference, custom 3D object detection pipeline leveraging LiDAR-based clustering, and camera–LiDAR fusion using spatial–temporal association and projection matrices.</p><h3>Planning Stack</h3><p>Designed a two-tiered planning architecture with high-level behavior planner using Behavior Trees (BT) to handle decision branches like overtaking logic, intersection priority, and yielding behavior. Implemented and customized Frenet Optimal Trajectory Planning (FOTP) with modified cost functions to minimize energy.</p><h3>Control Stack</h3><p>Developed and benchmarked multiple control strategies including energy-aware MPC with a cost model that penalized acceleration effort and path deviation under dynamic constraints, and adaptive PID and Pure Pursuit as lightweight alternatives under tight compute budgets.</p><h3>Competition Results</h3><p>Achieved 2nd place worldwide in the Shell Eco-marathon Autonomous Programming Competition 2025, competing against 24 international teams. Our team \"Shoubra Racing Team\" demonstrated exceptional performance in energy efficiency and autonomous navigation capabilities.</p>",
+      "category": "Autonomous Driving"
     },
     {
       "slug": "f1tenth-racing",
-      "cardTitle": "Advanced Autonomous Racing Algorithms - F1TENTH",
-      "title": "Advanced Autonomous Racing Algorithms — F1TENTH IROS 2024",
-      "description": "Developed comprehensive autonomous racing software stack for F1TENTH IROS 2024. Implemented SLAM pipeline, reactive navigation algorithms, and Pure Pursuit controller achieving 4th place out of 58 teams globally.",
+      "cardTitle": "F1TENTH: Autonomous Racing Stack",
+      "title": "Autonomous Racing Stack: F1TENTH IROS 2024, Abu Dhabi",
+      "description": "Autonomous racing stack in C++ and ROS 2 with LiDAR processing, SLAM, AMCL localization and a Pure Pursuit controller, running in real time in the AutoDRIVE simulator. Placed 4th of 58 teams worldwide.",
       "skills": [
-        "ROS",
+        "C++",
+        "ROS 2",
+        "LiDAR Processing",
         "SLAM",
-        "Kalman Filters",
         "AMCL",
+        "Kalman Filters",
         "Pure Pursuit",
-        "Wall Following"
+        "AutoDRIVE"
       ],
-      "status": "4th Place Global",
+      "status": "4th Place Worldwide",
       "date": "2024",
       "featured": true,
       "githubUrl": "#",
       "youtubeUrl": "https://www.youtube.com/watch?v=dacXpVLSFjs",
       "competitionUrl": null,
       "images": [],
-      "articleHtml": "<h3>Project Overview</h3><p>Competing against 58 teams globally, I developed a comprehensive autonomous racing software stack for the F1TENTH IROS 2024 challenge, achieving 4th place.</p><h3>Reactive Navigation Algorithms</h3><p>Designed and tuned wall-following and \"follow-the-gap\" behaviors for dynamic obstacle avoidance and rapid close-quarters maneuvering using robust PID controllers.</p><h3>Map-Based Autonomy</h3><p>Implemented a full SLAM pipeline integrating odometry generation via sensor fusion, Kalman and Extended Kalman Filters for state estimation, and AMCL for precise localization within the race environment.</p><h3>Trajectory Planning and Control</h3><p>Created racing lines optimized for speed and safety, combined with a Pure Pursuit controller for smooth and accurate path tracking. This project demonstrated proficiency in combining reactive and deliberative autonomy layers to maximize racing performance on a scaled autonomous vehicle platform.</p>"
+      "articleHtml": "<h3>Project Overview</h3><p>Competing against 58 teams globally, I developed a comprehensive autonomous racing software stack for the F1TENTH IROS 2024 challenge, achieving 4th place.</p><h3>Reactive Navigation Algorithms</h3><p>Designed and tuned wall-following and \"follow-the-gap\" behaviors for dynamic obstacle avoidance and rapid close-quarters maneuvering using robust PID controllers.</p><h3>Map-Based Autonomy</h3><p>Implemented a full SLAM pipeline integrating odometry generation via sensor fusion, Kalman and Extended Kalman Filters for state estimation, and AMCL for precise localization within the race environment.</p><h3>Trajectory Planning and Control</h3><p>Created racing lines optimized for speed and safety, combined with a Pure Pursuit controller for smooth and accurate path tracking. This project demonstrated proficiency in combining reactive and deliberative autonomy layers to maximize racing performance on a scaled autonomous vehicle platform.</p>",
+      "category": "Autonomous Driving"
+    },
+    {
+      "slug": "emirates-robotics",
+      "cardTitle": "Emirates Robotics: Terrain Navigation & Object Disposal",
+      "title": "Autonomous Terrain Navigation & Object Disposal with Digital Twin — Emirates Robotics Competition 2025",
+      "description": "Autonomous navigation and waste-sorting robot built on depth-camera point clouds, YOLOv10, sensor fusion and AI-based path planning, with a Gazebo digital twin and replay-driven debugging for robustness.",
+      "skills": [
+        "ROS 2",
+        "YOLOv10",
+        "Point Clouds",
+        "Intel RealSense",
+        "Gazebo",
+        "TurtleBot3",
+        "Sensor Fusion",
+        "Arduino"
+      ],
+      "status": "Competition Project",
+      "date": "2025",
+      "featured": false,
+      "githubUrl": "#",
+      "youtubeUrl": "https://youtu.be/nJol7PVzhdA",
+      "competitionUrl": null,
+      "images": [],
+      "articleHtml": "<h3>Project Overview</h3><p>Collaborating remotely with Mohamed Ebrahim from Heriot-Watt University (UAE), I joined Team RADIANT to co-develop a full-stack autonomous solution for the Emirates Robotics Competition 2025. The mission: enable a mobile robot to navigate an unstructured, debris-filled terrain, classify and collect waste objects, and dispose of them into category-specific trash bins.</p><h3>Simulation & Digital Twin</h3><p>Led the development of the robot's digital twin in Gazebo to simulate real-world dynamics for system verification prior to deployment. Modeled the full robot system (TurtleBot3 + arm) for testing autonomy in a physics-based environment.</p><h3>Perception Stack</h3><p>Integrated an Intel RealSense depth camera; converted depth images into 3D point clouds for object localization and rough shape estimation. Explored 3D object detection approaches to classify debris items using combined geometric features and CNN outputs.</p><h3>Hardware Integration & Deployment</h3><p>Assisted in deploying the software stack to physical hardware using Raspberry Pi 4 as the ROS 2 compute platform. Worked alongside teammate Mahmoud El Rouby, who designed a custom servo-controlled robotic arm and gripper, which I helped control using Arduino PWM commands via ROS serial nodes.</p>",
+      "category": "Robotics"
+    },
+    {
+      "slug": "autonomous-vehicle-ever",
+      "cardTitle": "EVER 2024: Infinity-Track Vehicle Control",
+      "title": "Autonomous Vehicle Control for Infinity-Track Navigation — EVER 2024",
+      "description": "Led the design and implementation of the autonomous control system for a real-life electric car in EVER 2024. Developed YOLOv8-based vision model and Pure Pursuit controller for complex infinity-shaped cone track navigation over three laps.",
+      "skills": [
+        "Pure Pursuit Controller",
+        "YOLOv8",
+        "Intel RealSense",
+        "3D LiDAR",
+        "Python",
+        "ROS"
+      ],
+      "status": "2nd Place Egypt",
+      "date": "2024",
+      "featured": false,
+      "githubUrl": "#",
+      "youtubeUrl": "https://youtu.be/17trZ1idB8U",
+      "competitionUrl": null,
+      "images": [],
+      "articleHtml": "<h3>Project Overview</h3><p>In the EVER 2024 Electric Vehicle Rally, I led the design and implementation of the autonomous control system for the real-life electric car made by Ain Shams University to complete a complex infinity-shaped cone track over three laps without collisions.</p><h3>Technical Implementation</h3><p>My role began with problem-solving: analyzing task constraints and evaluating multiple control strategies (PID, MPC, Pure Pursuit). After several experiments, I selected and tuned the Pure Pursuit algorithm for reliable real-time tracking on the real vehicle.</p><h3>Vision System Development</h3><p>I developed a YOLOv8-based vision model to classify and detect cone positions by color, integrating it with an Intel RealSense depth camera to localize cones for dynamic path planning. While this advanced vision-based path planning was functional, limited time led us to fallback on a predefined path guided by the tuned controller.</p><h3>Results and Impact</h3><p>The project was a finalist effort, earning 2nd place nationwide. I'm grateful to mentors Eng. Ebrahim Abdelghafar and Eng. Ziad Osama for their technical guidance throughout this challenging real-world autonomous vehicle project.</p>",
+      "category": "Autonomous Driving"
+    },
+    {
+      "slug": "autonomous-driving-ros",
+      "cardTitle": "EVER 2024: Autonomous Driving Stack in ROS",
+      "title": "End-to-End Autonomous Driving Stack in ROS & CoppeliaSim — EVER 2024 Milestones",
+      "description": "ROS-based autonomous driving stack in CoppeliaSim using a 3D Velodyne LiDAR, monocular-depth cameras and an IMU, with YOLOv7 detection, EKF localization and state-machine behaviour, validated on a real autonomous vehicle. 3rd of 15 Egyptian universities.",
+      "skills": [
+        "ROS Noetic",
+        "CoppeliaSim",
+        "Velodyne LiDAR",
+        "YOLOv7",
+        "Extended Kalman Filter",
+        "IMU",
+        "Lane Detection",
+        "State Machines"
+      ],
+      "status": "3rd Place Egypt",
+      "date": "2024",
+      "featured": false,
+      "githubUrl": "#",
+      "youtubeUrl": "https://youtu.be/NxfWj6YoS5Y",
+      "competitionUrl": null,
+      "images": [],
+      "articleHtml": "<h3>Project Overview</h3><p>As part of the EVER 2024 Milestone Challenge, I led the development of a modular and robust autonomous driving software stack within the ROS Noetic + CoppeliaSim simulation environment. The challenge involved completing three progressive milestones that cumulatively assessed system-level autonomy.</p><h3>Milestone 1 — Open Loop Control</h3><p>Implemented an open-loop velocity and steering command publisher for fixed paths across multiple track configurations. Developed low-latency ROS nodes to interface with CoppeliaSim actuators via remote API.</p><h3>Milestone 2 — Closed Loop Control with Perception</h3><p>Designed and tuned a closed-loop feedback controller using PID and steering control logic. Developed a YOLOv7-based object detection pipeline (trained on synthetic CoppeliaSim data) to identify pedestrians, vehicles, and cones in real time. Fused odometry data using an Extended Kalman Filter (EKF) to improve localization accuracy.</p><h3>Milestone 3 — Full Autonomy in Multi-Scenario Tracks</h3><p>Architected the high-level autonomy stack to handle lane keeping, lane change maneuvers, obstacle avoidance, circular path navigation, and full traversal of a custom-designed urban city simulation with dynamic agents. Built a monocular depth estimation module using geometric scaling from bounding box and camera intrinsics.</p>",
+      "category": "Autonomous Driving"
+    },
+    {
+      "slug": "machine-translation-transformers",
+      "cardTitle": "Neural Machine Translation with Transformers",
+      "title": "Neural Machine Translation: GRU + Transformer with Attention",
+      "description": "Neural machine translation model that combines GRU and Transformer architectures with attention, built in TensorFlow and Python.",
+      "skills": [
+        "TensorFlow",
+        "Python",
+        "Transformers",
+        "GRU",
+        "Attention",
+        "NLP"
+      ],
+      "status": "Deep Learning Project",
+      "date": "2024",
+      "featured": false,
+      "githubUrl": "#",
+      "youtubeUrl": "",
+      "competitionUrl": null,
+      "images": [],
+      "category": "AI / ML",
+      "articleHtml": "<h3>Project Overview</h3><p>A neural machine translation model that combines recurrent (GRU) and Transformer architectures with attention, implemented in TensorFlow and Python.</p><h3>Approach</h3><ul><li>GRU-based sequence modelling combined with Transformer blocks.</li><li>Attention mechanisms to align source and target tokens.</li><li>End-to-end training and evaluation pipeline in TensorFlow.</li></ul>"
     },
     {
       "slug": "distance-alarm-ecu",
-      "cardTitle": "Distance Alarm ECU Design Using Single MCU",
+      "cardTitle": "Distance Alarm ECU on a Single MCU",
       "title": "Cost- and Power-Efficient Distance Alarm ECU Design Using a Single MCU",
-      "description": "Designed cost and power-efficient Distance Alarm ECU for electric vehicles. Implemented innovative single ATmega328P design with diode-based multiplexing for three ultrasonic sensors, complete with PCB layout in Altium Designer.",
+      "description": "ATmega32-based ECU for rear obstacle detection that reads three ultrasonic sensors through one input-capture pin using diode multiplexing, with embedded firmware and a custom PCB, validated on a competition vehicle.",
       "skills": [
         "Embedded C",
-        "ATmega328P",
+        "ATmega32",
+        "Ultrasonic Sensors",
         "Proteus",
         "Altium Designer",
-        "Ultrasonic Sensors",
         "PCB Design"
       ],
       "status": "Prototype Complete",
       "date": "2024",
-      "featured": true,
+      "featured": false,
       "githubUrl": "#",
       "youtubeUrl": "",
       "competitionUrl": null,
@@ -242,7 +426,66 @@
         "PCB.jpeg",
         "Car.jpeg"
       ],
-      "articleHtml": "<h3>Project Overview</h3><p>I designed and developed a Distance Alarm Electronic Control Unit (ECU) prototype optimized for cost, power, and resource efficiency, targeting an electric vehicle application.</p><h3>Single MCU Multi-Sensor Interface</h3><p>Employed one ATmega328P microcontroller to interface with three ultrasonic distance sensors by leveraging the Input Capture Unit (ICU) pin and diode-based multiplexing. This approach enables sequential triggering and echo reading of multiple sensors through one ICU pin instead of dedicating separate MCUs or input pins per sensor.</p><h3>Embedded Software Development</h3><p>Wrote robust Embedded C code in Atmel Studio for accurate time-of-flight measurement, sensor switching, and distance computation while maintaining real-time responsiveness.</p><h3>Hardware Design & PCB Layout</h3><p>Created the full schematic and conducted functional testing of sensor multiplexing and MCU interfacing in Proteus simulation environment before hardware implementation. Used Altium Designer to produce a compact and manufacturable PCB layout for the ECU, emphasizing signal integrity, power efficiency, and ease of integration.</p>"
+      "articleHtml": "<h3>Project Overview</h3><p>I designed and developed a Distance Alarm Electronic Control Unit (ECU) prototype optimized for cost, power, and resource efficiency, targeting an electric vehicle application.</p><h3>Single MCU Multi-Sensor Interface</h3><p>Employed one ATmega32 microcontroller to interface with three ultrasonic distance sensors by leveraging the Input Capture Unit (ICU) pin and diode-based multiplexing. This approach enables sequential triggering and echo reading of multiple sensors through one ICU pin instead of dedicating separate MCUs or input pins per sensor.</p><h3>Embedded Software Development</h3><p>Wrote robust Embedded C code in Atmel Studio for accurate time-of-flight measurement, sensor switching, and distance computation while maintaining real-time responsiveness.</p><h3>Hardware Design & PCB Layout</h3><p>Created the full schematic and conducted functional testing of sensor multiplexing and MCU interfacing in Proteus simulation environment before hardware implementation. Used Altium Designer to produce a compact and manufacturable PCB layout for the ECU, emphasizing signal integrity, power efficiency, and ease of integration.</p>",
+      "category": "Embedded"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "visible": true,
+      "navLabel": "About",
+      "eyebrow": "About",
+      "title": "Building intelligent systems end to end"
+    },
+    {
+      "id": "experience",
+      "type": "experience",
+      "visible": true,
+      "navLabel": "Experience",
+      "eyebrow": "Experience",
+      "title": "Where I've built things",
+      "description": "Industry, research and competition teams, working on perception, state estimation, manipulation and embedded control."
+    },
+    {
+      "id": "projects",
+      "type": "projects",
+      "visible": true,
+      "navLabel": "Projects",
+      "eyebrow": "Projects",
+      "title": "Selected work",
+      "description": "Competition-proven autonomous systems, robots and embedded hardware. Open any project for the full write-up, video and photos."
+    },
+    {
+      "id": "awards",
+      "type": "awards",
+      "visible": true,
+      "navLabel": "Awards",
+      "eyebrow": "Awards",
+      "title": "Competitions & Awards"
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "visible": true,
+      "navLabel": "Skills",
+      "eyebrow": "Skills",
+      "title": "Toolbox"
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "visible": true,
+      "navLabel": "Contact",
+      "eyebrow": "Contact",
+      "title": "Let's build something.",
+      "description": "I'm open to new roles, collaborations and interesting problems. The fastest way to reach me is email."
     }
   ]
 }
