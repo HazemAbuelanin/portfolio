@@ -88,7 +88,7 @@
       "company": "OmniLink",
       "period": "2025 – 2026",
       "points": [
-        "Integrated an AI platform onto real robot hardware and simulators, building <strong>automated testing pipelines that cut manual validation by 40%</strong>.",
+        "Integrated an AI platform onto real robot hardware and simulators, building <strong>automated testing pipelines that cut manual validation by 32%</strong>.",
         "Benchmarked distributed system performance for early-stage ML features."
       ],
       "tags": [
